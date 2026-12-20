@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1340">
+<title>מתכות – רעיון מבריק! ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1b1340; --bg2:#2d1c66; --gold:#ffc93c; --gold2:#ff9f1c; --copper:#e07a3f;
+  --teal:#2ee6c5; --pink:#ff5d8f; --card:#fff8e7; --ink:#2a1b4a; --soft:#6b5c8f;
+  --ok:#1fb878; --bad:#f0476b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:Rubik,"Arial Hebrew",Arial,sans-serif;color:#fff;line-height:1.5;
+  background:radial-gradient(circle at 20% 0%,#4a2c9c 0,transparent 45%),
+             radial-gradient(circle at 90% 30%,#7a2c6e 0,transparent 40%),
+             linear-gradient(180deg,var(--bg),var(--bg2));
+  background-attachment:fixed;min-height:100dvh;overflow-x:hidden;
+}
+h1,h2,.disp{font-family:Karantina,Rubik,sans-serif;font-weight:700;letter-spacing:.5px;line-height:1;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px;padding-top:max(16px,env(safe-area-inset-top))}
+.hidden{display:none!important}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:10px 0 4px}
+.hero h1{font-size:clamp(54px,17vw,84px);background:linear-gradient(180deg,#fff3b0,var(--gold) 45%,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7a3b00)}
+.hero h1 small{display:block;font-size:.5em;color:#fff;-webkit-text-fill-color:#fff;filter:none}
+.robo{font-size:64px;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.bubble{background:var(--card);color:var(--ink);border-radius:20px;padding:12px 16px;margin:10px 0 14px;position:relative;font-weight:600;
+  box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.bubble b{color:#c2410c}
+.rank{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 14px;margin-bottom:18px}
+.rank .bar{flex:1;height:12px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:9px;transition:width .8s}
+.rank b{font-size:15px;white-space:nowrap}
+.map{display:flex;flex-direction:column;gap:14px}
+.stn{display:flex;align-items:center;gap:12px;text-align:right;width:88%;padding:12px 14px;border-radius:22px;color:var(--ink);
+  background:var(--card);box-shadow:0 7px 0 #c9a45a;transition:transform .12s,box-shadow .12s;position:relative}
+.stn:nth-child(even){align-self:flex-end}
+.stn:active{transform:translateY(5px);box-shadow:0 2px 0 #c9a45a}
+.stn .ic{font-size:36px;width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(145deg,var(--gold),var(--gold2));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.stn .tx{flex:1;min-width:0}
+.stn .tx b{display:block;font-size:19px;font-weight:800}
+.stn .tx span{font-size:13.5px;color:var(--soft)}
+.stn .st{font-size:15px;letter-spacing:-2px;white-space:nowrap}
+.stn.boss{background:linear-gradient(135deg,#ffe29a,#ffb86b);width:100%}
+.foot{text-align:center;margin-top:22px;font-size:13px;opacity:.75}
+.foot button{background:none;text-decoration:underline;opacity:.9;padding:8px}
+
+/* ---------- stage ---------- */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h2{flex:1;font-size:34px;color:var(--gold)}
+.ibtn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);font-size:20px;flex:none}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.on{background:var(--gold)}
+.card{background:var(--card);color:var(--ink);border-radius:24px;padding:18px 16px;box-shadow:0 8px 0 rgba(0,0,0,.25);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.card h3{margin:0 0 8px;font-size:21px;font-weight:800}
+.card p{margin:6px 0}
+.say{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.say .r{font-size:38px;line-height:1}
+.say .b{background:#fff;border-radius:16px 4px 16px 16px;padding:10px 12px;font-weight:600;flex:1;box-shadow:0 3px 0 #e6d9b8}
+.btn{display:block;width:100%;padding:14px;border-radius:16px;font-weight:800;font-size:18px;color:var(--ink);margin-top:14px;
+  background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 5px 0 #b86a00;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b86a00}
+.btn[disabled]{filter:grayscale(1);opacity:.5;pointer-events:none}
+.btn.alt{background:#fff;box-shadow:0 5px 0 #d8cba8}
+
+/* quiz */
+.qicon{font-size:64px;text-align:center;line-height:1.1}
+.qq{font-size:20px;font-weight:800;margin:4px 0 12px}
+.qn{font-size:13px;color:var(--soft);font-weight:600}
+.opts{display:grid;gap:9px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{padding:13px 12px;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;font-size:16.5px;text-align:right;
+  border:2.5px solid #e6d9b8;min-height:50px;transition:transform .1s}
+.opts.two .opt{text-align:center}
+.opt:active{transform:scale(.97)}
+.opt.right{background:#d5f7e6;border-color:var(--ok)}
+.opt.wrong{background:#ffdbe3;border-color:var(--bad);animation:shake .35s}
+.opts.lock .opt{pointer-events:none}
+@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+.exp{margin-top:12px;padding:10px 12px;border-radius:14px;background:#efe6ff;font-weight:600;font-size:15.5px}
+.exp.good{background:#d5f7e6}.exp.oops{background:#ffe9c7}
+
+/* gold river */
+.river{position:relative;height:230px;border-radius:20px;overflow:hidden;margin:6px 0 10px;
+  background:linear-gradient(180deg,#8fd3ff 0 22%,#c9a36b 22% 30%,#3fb5e8 30% 100%)}
+.river:before{content:"";position:absolute;inset:30% 0 0;background:repeating-linear-gradient(100deg,transparent 0 26px,rgba(255,255,255,.28) 26px 34px);animation:flow 3s linear infinite}
+@keyframes flow{to{background-position:-120px 0}}
+.river .mt{position:absolute;top:0;inset-inline:0;font-size:34px;text-align:center;letter-spacing:8px}
+.rock{position:absolute;font-size:42px;background:none;width:60px;height:60px;transition:transform .2s}
+.rock.sift{animation:sift .6s}
+@keyframes sift{20%{transform:rotate(-18deg)}40%{transform:rotate(18deg)}60%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}}
+.rock.found{pointer-events:none;animation:glow 1.2s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 10px #ffe45c);transform:scale(1.12)}}
+.fact{min-height:86px;background:#fff;border-radius:16px;padding:12px;font-weight:600;border:2.5px dashed var(--gold2)}
+.fact .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);font-weight:800;margin-inline-end:6px}
+
+/* wow numbers */
+.wow{display:grid;gap:10px}
+.num{background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px}
+.num .e{font-size:36px}
+.num b{font-family:Karantina;font-size:40px;line-height:1;color:#c2410c;display:block}
+.orbit{width:150px;height:150px;margin:8px auto;position:relative;display:grid;place-items:center;font-size:82px}
+.orbit i{position:absolute;inset:0;animation:spin 3.5s linear infinite;font-style:normal;font-size:28px;text-align:center;line-height:0}
+@keyframes spin{to{transform:rotate(-360deg)}}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flip{height:124px;perspective:700px;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .k{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.flip .f{background:linear-gradient(145deg,var(--gold),var(--gold2));font-weight:800;font-size:16px;color:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.flip .f span{font-size:38px;line-height:1.1}
+.flip .k{background:#fff;color:var(--ink);transform:rotateY(180deg);font-size:13.5px;font-weight:600;border:2.5px solid var(--gold2)}
+
+/* lab */
+.rods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:linear-gradient(180deg,#e9f6ff,#cfe8f7 70%,#9c7b52 70%);border-radius:18px;padding:8px 4px 6px;min-height:196px}
+.rodc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;text-align:center}
+.ind{font-size:24px;height:34px;transition:all .4s}
+.rodbox{height:96px;display:flex;align-items:flex-end}
+.rod{width:22px;height:88px;border-radius:7px;transition:all .6s cubic-bezier(.3,1.5,.5,1);position:relative;overflow:hidden;box-shadow:inset -4px 0 0 rgba(0,0,0,.14)}
+.m0 .rod{background:linear-gradient(90deg,#7d848e,#c5cbd3)}
+.m1 .rod{background:linear-gradient(90deg,#b5562a,#f2a274)}
+.m2 .rod{background:linear-gradient(90deg,#c5cacd,#fafcfd)}
+.m3 .rod{background:linear-gradient(90deg,#a9b6c3,#e8eef4)}
+.rodc b{font-size:13.5px;color:#fff;background:var(--ink);border-radius:9px;padding:1px 7px}
+.rodc .res{font-size:11.5px;font-weight:600;min-height:32px;line-height:1.2;color:#fff;padding:0 2px}
+.fx-luster .rod:after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(180deg,transparent 35%,#fff 50%,transparent 65%);animation:sweep 1s 2}
+@keyframes sweep{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.fx-sound .rod{animation:wob .12s 8}
+@keyframes wob{50%{transform:rotate(5deg)}}
+.fx-bend .rod{transform:skewX(-22deg);border-radius:60% 10% 60% 10%}
+.fx-hammer .rod{height:26px;width:46px}
+.fx-heat .rod{box-shadow:0 0 16px 5px #ff5d3a,inset 0 -40px 30px -10px #ff3d1f}
+.fx-elec .ind{filter:drop-shadow(0 0 10px #ffe45c);transform:scale(1.3)}
+.fx-magnet .m0 .rod{transform:translateY(-22px) rotate(8deg)}
+.fx-weight .m3 .rodbox{transform:translateY(-30px)}.fx-weight .m2 .rodbox{transform:translateY(-18px)}.fx-weight .m0 .rodbox{transform:translateY(-8px)}
+.rodbox{transition:transform .6s}
+.fx-color .rod{width:34px}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.tool{background:#fff;border:2.5px solid #e6d9b8;border-radius:14px;padding:6px 2px;font-size:11px;font-weight:600;color:var(--ink);min-height:62px;line-height:1.15;position:relative}
+.tool span{display:block;font-size:24px}
+.tool.sel{border-color:#c2410c;background:#fff1d6}
+.tool.did:after{content:"✔";position:absolute;top:-7px;left:-5px;background:var(--ok);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+.labout{margin-top:10px;background:#fff;border-radius:14px;padding:10px 12px;font-size:15px;font-weight:600;min-height:70px}
+.labout small{display:block;color:var(--soft);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:5px 3px;border:1px solid #eadfc4;text-align:center}
+th{background:#c2410c;color:#fff;font-weight:600}
+td:first-child{font-weight:800;background:#fff1d6;text-align:right;padding-right:6px}
+td.x{background:#ffdbe3;font-weight:800}td.v{background:#d5f7e6;font-weight:800}
+
+/* bowls */
+.bowls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.bowl{background:#fff;border:3px solid #e6d9b8;border-radius:16px;padding:8px 4px;text-align:center;color:var(--ink);min-height:132px}
+.bowl span{font-size:46px;display:block}
+.bowl b{display:block;font-size:14px}
+.bowl small{display:block;font-size:12.5px;font-weight:600;min-height:52px;line-height:1.25;margin-top:4px}
+.bowl.pick{border-color:#c2410c;background:#fff1d6}
+.bowl.right{border-color:var(--ok);background:#d5f7e6}.bowl.wrong{border-color:var(--bad);background:#ffdbe3}
+.tools.four{grid-template-columns:repeat(4,1fr)}
+
+/* fair test */
+.wirebox{background:#12314a;border-radius:16px;padding:12px;margin:8px 0;color:#fff}
+.wirebox h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
+.wline{height:26px;display:flex;align-items:center}
+.wire{border-radius:6px;transition:all .4s}
+.wire.cu{background:linear-gradient(180deg,#f2a274,#b5562a)}.wire.fe{background:linear-gradient(180deg,#d5dbe2,#7d848e)}
+.tg{display:flex;gap:6px;margin-top:6px}
+.tg button{flex:1;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.13);font-size:14px;font-weight:600;min-height:40px}
+.tg button.on{background:var(--gold);color:var(--ink)}
+.amp{font-family:Karantina;font-size:26px;color:var(--teal)}
+.talk{display:grid;gap:8px;margin:8px 0}
+.talk div{background:#fff;border-radius:14px;padding:9px 12px;font-weight:600;font-size:15.5px}
+.talk div:nth-child(even){background:#e3f6ff;margin-inline-start:22px}
+
+/* finish */
+.fin{text-align:center}
+.fin .big{font-size:60px;letter-spacing:4px;margin:6px 0}
+.fin .big span{display:inline-block;animation:starin .5s both cubic-bezier(.2,1.6,.4,1)}
+.fin .big span:nth-child(2){animation-delay:.25s}.fin .big span:nth-child(3){animation-delay:.5s}
+.fin .big .off{filter:grayscale(1);opacity:.3}
+@keyframes starin{from{transform:scale(0) rotate(-90deg)}}
+.conf{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:99;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <div class="hero">
+    <div class="robo">🤖</div>
+    <h1>מתכות<small>רעיון מבריק!</small></h1>
+  </div>
+  <div class="bubble">היי, אני <b>רובי</b> – רובוט שכולו מתכת! 🔩 בואו נצא למסע של 7 תחנות, נאסוף כוכבים ונגיע למבחן מוכנים בטירוף.</div>
+  <div class="rank"><b id="rankName"></b><div class="bar"><i id="rankBar"></i></div><b id="rankStars"></b></div>
+  <div class="map" id="map"></div>
+  <div class="foot">
+    <button id="muteBtn">🔊 צלילים פועלים</button> · <button id="resetBtn">איפוס כוכבים</button>
+    <div>לפי פרק שלישי: מתכות – רעיון מבריק (עמ׳ 44–51)</div>
+  </div>
+</section>
+
+<section id="stage" class="hidden">
+  <div class="top">
+    <button class="ibtn" id="back" aria-label="חזרה למפה">🏠</button>
+    <h2 id="stTitle"></h2>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div id="view"></div>
+</section>
+
+</div>
+<script>
+/* ============ helpers ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const view=$('#view');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='metals5';
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let AC,mute=false;
+function tone(f,d=.15,type='sine',v=.15,when=0){
+  if(mute)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+const sfx={
+  ok(){tone(660,.12);tone(990,.22,'sine',.15,.1)},
+  bad(){tone(150,.28,'sawtooth',.07)},
+  pop(){tone(420,.07,'triangle')},
+  ding(){[1180,2390,3620].forEach((f,i)=>tone(f,1.3,'sine',.1/(i+1)))},
+  thud(){tone(90,.22,'sine',.3)},
+  zap(){tone(880,.08,'square',.05);tone(1320,.12,'square',.05,.08)},
+  win(){[523,659,784,1047].forEach((f,i)=>tone(f,.28,'sine',.15,i*.12))}
+};
+function confetti(){
+  const em=['⭐','🪙','✨','🔩','🥇','🎉'];
+  for(let i=0;i<32;i++){
+    const c=document.createElement('span');c.className='conf';c.textContent=em[i%em.length];
+    c.style.left=Math.random()*100+'vw';c.style.animationDuration=1.8+Math.random()*1.8+'s';c.style.animationDelay=Math.random()*.5+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4500);
+  }
+}
+const say=t=>`<div class="say"><div class="r">🤖</div><div class="b">${t}</div></div>`;
+
+/* ============ station runner ============ */
+let cur=0,stepI=0,misses=0;
+const miss=()=>misses++;
+function run(i,step=0){
+  cur=i;stepI=step;misses=0;
+  $('#home').classList.add('hidden');$('#stage').classList.remove('hidden');
+  $('#stTitle').textContent=ST[i].name;
+  next();
+}
+function next(){
+  const st=ST[cur];
+  $('#dots').innerHTML=st.steps.map((_,k)=>`<i class="${k<=stepI?'on':''}"></i>`).join('');
+  window.scrollTo(0,0);
+  if(stepI>=st.steps.length)return finish();
+  st.steps[stepI++](next);
+}
+function finish(){
+  const stars=misses===0?3:misses<=2?2:1;
+  S[ST[cur].id]=Math.max(S[ST[cur].id]||0,stars);save();
+  sfx.win();confetti();
+  const msg=['','יפה! עוד סיבוב אחד וזה יושב חזק 💪','כמעט מושלם! רובי גאה בכם 🤩','מושלם! אתם מבריקים כמו זהב ✨'][stars];
+  const last=cur===ST.length-1;
+  view.innerHTML=`<div class="card fin"><h3>${ST[cur].icon} סיימתם את התחנה!</h3>
+    <div class="big">${[1,2,3].map(n=>`<span class="${n>stars?'off':''}">⭐</span>`).join('')}</div>
+    <p><b>${msg}</b></p><p>${misses?`טעויות בדרך: ${misses}`:'בלי אף טעות!'}</p>
+    ${last?'':'<button class="btn" id="nx">לתחנה הבאה ⬅</button>'}
+    <button class="btn alt" id="ag">🔁 לשחק שוב</button>
+    <button class="btn alt" id="hm">🏠 חזרה למפה</button></div>`;
+  if(!last)$('#nx').onclick=()=>run(cur+1);
+  $('#ag').onclick=()=>run(cur);
+  $('#hm').onclick=home;
+}
+function home(){
+  $('#stage').classList.add('hidden');$('#home').classList.remove('hidden');
+  const tot=ST.reduce((s,t)=>s+(S[t.id]||0),0),max=ST.length*3;
+  const ranks=['🪨 מחפשי זהב מתחילים','⛏️ כורים חרוצים','🔬 חוקרי מתכות','🥈 מומחי מתכות','🥇 אלופי המתכות'];
+  $('#rankName').textContent=ranks[Math.min(4,Math.floor(tot/max*4.01))];
+  $('#rankBar').style.width=tot/max*100+'%';
+  $('#rankStars').textContent=`⭐ ${tot}/${max}`;
+  $('#map').innerHTML=ST.map((t,i)=>`<button class="stn ${t.boss?'boss':''}" data-i="${i}">
+    <div class="ic">${t.icon}</div><div class="tx"><b>${i+1}. ${t.name}</b><span>${t.sub}</span></div>
+    <div class="st">${'⭐'.repeat(S[t.id]||0)}${'☆'.repeat(3-(S[t.id]||0))}</div></button>`).join('');
+  $$('.stn').forEach(b=>b.onclick=()=>{sfx.pop();run(+b.dataset.i)});
+  window.scrollTo(0,0);
+}
+
+/* ============ generic quiz step ============ */
+// q: {icon?, q, a:[..], c:index, e:explanation, fixed?:keep order, two?:2 columns}
+function quiz(qs,opt={}){
+  return done=>{
+    const list=opt.pick?shuffle(qs).slice(0,opt.pick):qs;let i=0;
+    const show=()=>{
+      const q=list[i],ord=q.fixed?q.a.map((_,k)=>k):shuffle(q.a.map((_,k)=>k));
+      view.innerHTML=`<div class="card"><div class="qn">${opt.title||'שאלה'} ${i+1} מתוך ${list.length}</div>
+        ${q.icon?`<div class="qicon">${q.icon}</div>`:''}<div class="qq">${q.q}</div>
+        <div class="opts ${q.two?'two':''}">${ord.map(k=>`<button class="opt" data-k="${k}">${q.a[k]}</button>`).join('')}</div>
+        <div id="fb"></div></div>`;
+      $$('.opt').forEach(b=>b.onclick=()=>{
+        const good=+b.dataset.k===q.c;
+        $('.opts').classList.add('lock');
+        b.classList.add(good?'right':'wrong');
+        if(!good){miss();sfx.bad();$(`.opt[data-k="${q.c}"]`).classList.add('right')}else sfx.ok();
+        $('#fb').innerHTML=`<div class="exp ${good?'good':'oops'}">${good?'✅ נכון! ':'💡 כמעט… '}${q.e}</div>
+          <button class="btn" id="nq">${i<list.length-1?'הבא ⬅':'סיום ⬅'}</button>`;
+        $('#nq').onclick=()=>{i++;i<list.length?show():done()};
+        $('#nq').scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+    };
+    show();
+  };
+}
+
+/* ============ station 1: gold rush ============ */
+const goldFacts=[
+  'בשנת <b>1848</b> גילה אדם בשם <b>מרשל</b> עקבות של זהב באפיק של נהר.',
+  'זה קרה ב<b>קליפורניה</b> – שהייתה אז מדינה <b>נידחת</b> בארצות הברית.',
+  'השמועה התפשטה מהר בכל ארצות הברית. אנשים רבים נהרו לקליפורניה לחפש את המתכת היקרה. לתופעה קראו <b>הבהלה לזהב</b>.',
+  'בתוך <b>עשר שנים</b> גדלה אוכלוסיית קליפורניה <b>פי ארבעה</b>!',
+  '<b>ערים חדשות</b> צצו במקומות שבהם עמדו אוהלי מחפשי הזהב, ו<b>יישובים חקלאיים</b> התפתחו כדי לספק אוכל לכל האנשים.',
+  'הוקמה <b>מסילת ברזל</b> שחיברה את קליפורניה לשאר המדינות. כך הפכה קליפורניה ממדינה נידחת למדינה <b>מפותחת ומודרנית</b>.'
+];
+function goldPan(done){
+  const pos=[[8,38],[40,34],[72,40],[18,68],[50,66],[78,70]];
+  view.innerHTML=`<div class="card">${say('מצאנו נהר בקליפורניה! לחצו על האבנים כדי לסנן את החול – מאחורי כל אבן מסתתר גוש זהב עם חלק מהסיפור.')}
+    <div class="river"><div class="mt">⛰️🏕️⛰️</div>${pos.map((p,i)=>`<button class="rock" style="right:${p[0]}%;top:${p[1]}%">🪨</button>`).join('')}</div>
+    <div class="fact" id="fact">👆 לחצו על אבן…</div>
+    <button class="btn" id="go" disabled>לשאלות ⬅ (<span id="cnt">0</span>/6)</button></div>`;
+  let n=0;
+  $$('.rock').forEach(r=>r.onclick=()=>{
+    if(r.classList.contains('found'))return;
+    r.classList.add('sift');sfx.pop();
+    setTimeout(()=>{
+      r.textContent='🪙';r.classList.remove('sift');r.classList.add('found');sfx.ok();
+      $('#fact').innerHTML=`<span class="n">${n+1}</span>${goldFacts[n]}`;n++;
+      $('#cnt').textContent=n;if(n===6){$('#go').disabled=false}
+    },600);
+  });
+  $('#go').onclick=done;
+}
+const goldQs=[
+  {q:'באיזו שנה התגלה הזהב בקליפורניה?',a:['1848','1948','1748','2007'],c:0,e:'ב-1848 גילה מרשל עקבות של זהב באפיק של נהר.'},
+  {q:'מהי "הבהלה לזהב"?',a:['אנשים רבים נהרו לקליפורניה כדי לחפש זהב','אנשים ברחו מקליפורניה כי פחדו מזהב','מחיר הזהב ירד מאוד','מכרה זהב שקרס'],c:0,e:'השמועה התפשטה, והמונים הגיעו לחפש את המתכת היקרה.'},
+  {q:'מה קרה לאוכלוסיית קליפורניה בתוך עשר שנים?',a:['גדלה פי ארבעה','גדלה פי שניים','קטנה בחצי','לא השתנתה'],c:0,e:'האוכלוסייה גדלה פי ארבעה בתוך עשר שנים בלבד.'},
+  {q:'מה חיבר את קליפורניה לשאר מדינות ארצות הברית?',a:['מסילת ברזל','נמל תעופה','גשר מזהב','תעלת מים'],c:0,e:'מסילת הברזל חיברה את קליפורניה, והיא הפכה למדינה מפותחת ומודרנית.'},
+  {q:'למה התפתחו יישובים חקלאיים בקליפורניה?',a:['כדי לספק את הדרישות של האוכלוסייה שגדלה','כי נגמר הזהב','כי אסור היה לחפש זהב','כדי לגדל זהב בשדות'],c:0,e:'הרבה אנשים = צריך הרבה אוכל. החקלאות התפתחה כדי לספק את הצרכים.'}
+];
+
+/* ============ station 2: metals around us ============ */
+function wow(done){
+  view.innerHTML=`<div class="card">${say('תחזיקו חזק – המספרים האלה ענקיים!')}
+    <div class="wow">
+      <div class="num"><div class="e">⛏️</div><div><b data-to="2030">0</b>מיליון טונות <b style="display:inline;font:inherit;color:inherit">עפרת ברזל</b> נחצבו בעולם בשנת 2007 (ואפילו יותר!)</div></div>
+      <div class="num"><div class="e">🚚</div><div><b data-to="218">0</b>טונות יכולה לשאת משאית ענקית אחת</div></div>
+      <div class="num"><div class="e">🌍</div><div><b data-to="10">0</b>פעמים בערך אפשר להקיף את קו המשווה בטור המשאיות!</div></div>
+    </div>
+    <div class="orbit">🌍<i>🚚</i></div>
+    <p><b>עפרת מתכת</b> = הסלע שממנו מפיקים את המתכת. המתכות "מסתתרות" בסלעים שמתחת לרגלינו.</p>
+    <button class="btn" id="go">לאן הולכת כל המתכת? ⬅</button></div>`;
+  $$('[data-to]').forEach(b=>{const to=+b.dataset.to;let t=0;const iv=setInterval(()=>{t++;b.textContent=Math.round(to*t/30);if(t>=30)clearInterval(iv)},35)});
+  $('#go').onclick=done;
+}
+const M4=['🏗️ ברזל','🔌 נחושת','✈️ אלומיניום','💍 כסף / זהב'];
+const useQs=[
+  {icon:'🏢',q:'השלד של הבניינים עשוי…',a:M4,c:0,fixed:1,two:1,e:'השלד של הבניינים עשוי ברזל.'},
+  {icon:'✈️',q:'כנפי המטוסים עשויות…',a:M4,c:2,fixed:1,two:1,e:'כנפי המטוסים עשויות אלומיניום – מתכת קלה.'},
+  {icon:'⚡',q:'כבלי החשמל עשויים…',a:M4,c:1,fixed:1,two:1,e:'כבלי החשמל עשויים נחושת – מוליכה חשמל מצוין.'},
+  {icon:'💍',q:'התכשיטים עשויים…',a:M4,c:3,fixed:1,two:1,e:'התכשיטים עשויים כסף וזהב.'},
+  {icon:'🕯️',q:'פמוטי הנרות עשויים מהמתכת…',a:M4,c:3,fixed:1,two:1,e:'בספר: פמוטי הנרות עשויים מהמתכת כסף.'},
+  {icon:'🧒',q:'"בשבילי, כל הדברים האלה הם ברזלים." זה נכון?',a:['לא! ברזל הוא רק סוג אחד של מתכת','כן, כל המתכות הן ברזל'],c:0,fixed:1,e:'יש הרבה סוגי מתכות: ברזל, נחושת, בדיל, אלומיניום, כסף, זהב ועוד. גם השעון עשוי מתכת – אבל לא בהכרח ברזל!'}
+];
+
+/* ============ station 3: lab ============ */
+const METALS=['ברזל','נחושת','בדיל','אלומיניום'];
+const TESTS=[
+ {n:'מצב צבירה',i:'🧊',fx:'state',ind:['🧱','🧱','🧱','🧱'],r:['מוצק','מוצק','מוצק','מוצק'],how:'מוצק, נוזל או גז?',c:'כל ארבע המתכות <b>מוצקות</b>.'},
+ {n:'צבע',i:'🎨',fx:'color',ind:['🩶','🟤','⚪','🩶'],r:['אפור כהה','חום-אדמדם','כסוף-לבן','כסוף בהיר'],how:'משייפים את קצה המוט בנייר לטש ומנגבים במגבת נייר.',c:'לכל מתכת <b>צבע אחר</b> – הצבע הוא לא תכונה משותפת!'},
+ {n:'ברק',i:'✨',fx:'luster',ind:['✨','✨','✨','✨'],r:['מבריק','מבריק','מבריק','מבריק'],how:'אחרי השיוף מסתכלים על קצה המוט.',c:'כל המתכות <b>מבריקות</b>.'},
+ {n:'צליל',i:'🔔',fx:'sound',ind:['🎵','🎵','🎵','🎵'],r:['מתכתי','מתכתי','מתכתי','מתכתי'],how:'מניחים למוט ליפול על הרצפה (לא לזרוק!).',c:'כשמקישים על מתכות שומעים <b>צליל מתכתי</b>.'},
+ {n:'כיפוף',i:'↪️',fx:'bend',ind:['👌','👌','👌','👌'],r:['מתכופף','מתכופף','מתכופף','מתכופף'],how:'מנסים לכופף חוט מתכת.',c:'המתכות <b>ניתנות לכיפוף</b> – ולא נשברות.'},
+ {n:'כובד',i:'⚖️',fx:'weight',ind:['3️⃣','4️⃣','2️⃣','1️⃣'],r:['כבד','הכי כבד','קל יותר','הכי קל'],how:'מחזיקים בכל יד מוט – באותו גודל בדיוק (קוטר ואורך)!',c:'מהקל לכבד: <b>אלומיניום ← בדיל ← ברזל ← נחושת</b>. הכובד שונה ממתכת למתכת.'},
+ {n:'ריקוע',i:'🔨',fx:'hammer',ind:['🔨','🔨','🔨','🔨'],r:['משתטח','משתטח','משתטח','משתטח'],how:'מניחים חוט מתכת על סדן ומקישים בפטיש.',c:'המתכות <b>ניתנות לריקוע</b>: הצורה משתנה בלי להישבר ובלי להתפורר.'},
+ {n:'חשמל',i:'💡',fx:'elec',ind:['💡','💡','💡','💡'],r:['מוליך','מוליכה','מוליך','מוליך'],how:'מחברים את המוט למעגל חשמלי: סוללה, חוטים ונורה.',c:'הנורה נדלקת בכולן – מתכות <b>מוליכות חשמל</b>.'},
+ {n:'חום',i:'♨️',fx:'heat',ind:['🌡️','🌡️','🌡️','🌡️'],r:['מתחמם','מתחממת','מתחמם','מתחמם'],how:'טובלים קצה אחד בכוס מים חמים (לא יותר מ-30 מעלות).',c:'החום עובר לאורך המוט – מתכות <b>מוליכות חום</b>.'},
+ {n:'מגנט',i:'🧲',fx:'magnet',ind:['🧲','❌','❌','❌'],r:['נמשך!','לא נמשכת','לא נמשך','לא נמשך'],how:'מקרבים מגנט לכל מוט.',c:'הפתעה! רק ה<b>ברזל</b> נמשך למגנט. <b>לא כל המתכות נמשכות למגנט.</b>'}
+];
+function lab(done){
+  const did=new Set();
+  view.innerHTML=`<div class="card">${say('ברוכים הבאים למעבדה! בחרו בדיקה ותראו מה קורה לארבעת המוטות. צריך לבצע את כל <b>10 הבדיקות</b>.')}
+    <div class="rods" id="rods">${METALS.map((m,k)=>`<div class="rodc m${k}"><div class="ind"></div><div class="rodbox"><div class="rod"></div></div><b>${m}</b><div class="res"></div></div>`).join('')}</div>
+    <div class="tools">${TESTS.map((t,k)=>`<button class="tool" data-k="${k}"><span>${t.i}</span>${t.n}</button>`).join('')}</div>
+    <div class="labout" id="lo">👆 בחרו בדיקה…</div>
+    <button class="btn" id="go" disabled>לטבלה המלאה ⬅ (<span id="cnt">0</span>/10)</button></div>`;
+  const rods=$('#rods');
+  $$('.tool').forEach(b=>b.onclick=()=>{
+    const t=TESTS[+b.dataset.k];
+    $$('.tool').forEach(x=>x.classList.remove('sel'));b.classList.add('sel','did');
+    rods.className='rods';void rods.offsetWidth;rods.classList.add('fx-'+t.fx);
+    $$('.ind',rods).forEach((e,k)=>e.textContent=t.ind[k]);
+    $$('.res',rods).forEach((e,k)=>e.textContent=t.r[k]);
+    ({sound:sfx.ding,hammer:sfx.thud,elec:sfx.zap,magnet:sfx.ok}[t.fx]||sfx.pop)();
+    $('#lo').innerHTML=`<small>איך בודקים? ${t.how}</small>${t.i} ${t.c}`;
+    did.add(t.n);$('#cnt').textContent=did.size;if(did.size===10)$('#go').disabled=false;
+  });
+  $('#go').onclick=()=>{
+    view.innerHTML=`<div class="card"><h3>📋 הטבלה המלאה שלנו</h3>
+      <table><tr><th>תכונה</th>${METALS.map(m=>`<th>${m}</th>`).join('')}</tr>
+      ${TESTS.map(t=>`<tr><td>${t.i} ${t.n}</td>${t.r.map((r,k)=>`<td class="${t.fx==='magnet'?(k?'x':'v'):''}">${r}</td>`).join('')}</tr>`).join('')}</table>
+      <p style="font-size:14px">💡 שימו לב: ברוב השורות התוצאה <b>זהה</b> בכל המתכות – אלה התכונות המשותפות. בצבע, בכובד ובמגנט – התוצאות <b>שונות</b>.</p>
+      <button class="btn" id="g2">לשאלות ⬅</button></div>`;
+    $('#g2').onclick=done;
+  };
+}
+const labQs=[
+  {q:'למה צריך לבדוק כמה סוגי מתכות, ולא להסתפק בסוג אחד?',a:['כי רק כך אפשר לדעת אם תכונה משותפת לכל המתכות או שייכת רק למתכת אחת','כי זה יותר כיף','כי מתכת אחת נגמרת מהר','אין סיבה – מספיק לבדוק אחת'],c:0,e:'אם היינו בודקים רק ברזל – היינו חושבים שכל המתכות נמשכות למגנט. וזה לא נכון!'},
+  {q:'איזו מתכת נמשכת למגנט?',a:['ברזל','נחושת','אלומיניום','בדיל'],c:0,e:'מבין הארבע – רק הברזל נמשך למגנט.'},
+  {q:'איך מגלים את הצבע האמיתי של המתכת?',a:['משייפים את קצה המוט בנייר לטש ומנגבים','שוטפים במים חמים','מקישים בפטיש','מקרבים מגנט'],c:0,e:'השיוף מסיר את השכבה החיצונית וחושף את הצבע והברק.'},
+  {q:'כשמשווים כובד של שני מוטות – מה חשוב?',a:['שהמוטות יהיו באותו גודל (קוטר ואורך)','שהמוטות יהיו באותו צבע','שיהיה מגנט ליד','שהמוטות יהיו חמים'],c:0,e:'רק אם הגודל זהה, ההשוואה הוגנת.'},
+  {q:'איזו מתכת היא הקלה ביותר מבין הארבע?',a:['אלומיניום','נחושת','ברזל','בדיל'],c:0,e:'האלומיניום קל – בגלל זה עושים ממנו כנפי מטוסים!'},
+  {q:'מהו ריקוע?',a:['שינוי צורת המתכת בהקשה בפטיש על סדן','חימום המתכת עד שהיא נוזלית','שיוף המתכת בנייר לטש','חיבור המתכת למעגל חשמלי'],c:0,e:'מפעילים לחץ (מקישים בפטיש) – והמתכת משנה צורה בלי להישבר.'}
+];
+
+/* ============ station 4: properties -> uses ============ */
+const PROPS=[
+ ['🧱','מוצקות','רוב המתכות הן מוצקות (בטמפרטורת החדר).'],
+ ['✨','מבריקות','למתכות יש ברק – במיוחד אחרי שיוף.'],
+ ['↪️','ניתנות לכיפוף','אפשר לכופף אותן והן לא נשברות.'],
+ ['🔨','ניתנות לריקוע','חלקן הגדול: אינן שבירות ואינן מתפוררות כשמקישים עליהן.'],
+ ['🔔','צליל מתכתי','כאשר מקישים עליהן שומעים צליל מתכתי.'],
+ ['🔥','ניתנות להתכה','הופכות ממוצק לנוזל כשמחממים אותן לטמפרטורת ההתכה שלהן.'],
+ ['♨️','מוליכות חום','מוליכות חום טובה – החום עובר דרכן בקלות.'],
+ ['⚡','מוליכות חשמל','מוליכות חשמל טובה – הזרם עובר דרכן.']
+];
+function flips(done){
+  view.innerHTML=`<div class="card">${say('אלה <b>התכונות המשותפות</b> של המתכות. הפכו את כל 8 הקלפים!')}
+    <div class="flips">${PROPS.map(p=>`<button class="flip"><div class="in"><div class="f"><span>${p[0]}</span>${p[1]}</div><div class="k">${p[2]}</div></div></button>`).join('')}</div>
+    <p style="font-size:14.5px;background:#fff;border-radius:12px;padding:8px 10px;margin-top:12px">📖 <b>מילון – טמפרטורת התכה:</b> הטמפרטורה שבה מוצק הופך לנוזל.</p>
+    <button class="btn" id="go" disabled>איך מנצלים את התכונות? ⬅</button></div>`;
+  const seen=new Set();
+  $$('.flip').forEach((f,k)=>f.onclick=()=>{f.classList.toggle('on');sfx.pop();seen.add(k);if(seen.size===8)$('#go').disabled=false});
+  $('#go').onclick=done;
+}
+const P5=['🔔 צליל','✨ ברק','♨️ מוליכות חום','⚡ מוליכות חשמל','🔨 ריקוע'];
+const propQs=[
+  {icon:'🍲',q:'סירים – איזו תכונה של מתכות מנצלים?',a:P5,c:2,fixed:1,e:'הסיר מעביר את החום מהאש לאוכל – מוליכות חום.'},
+  {icon:'🎺',q:'כלי נגינה – איזו תכונה מנצלים?',a:P5,c:0,fixed:1,e:'הצליל המתכתי מתאים להכנת כלי נגינה.'},
+  {icon:'🪞',q:'מראות – איזו תכונה מנצלים?',a:P5,c:1,fixed:1,e:'הברק של המתכות משמש להכנת מראות.'},
+  {icon:'🔌',q:'הפעלת מכשירי חשמל – איזו תכונה מנצלים?',a:P5,c:3,fixed:1,e:'הזרם עובר בחוטי המתכת – מוליכות חשמל.'},
+  {icon:'🥫',q:'לוחות מתכת דקים (פח) – איזו תכונה מנצלים?',a:P5,c:4,fixed:1,e:'בריקוע משטחים את המתכת ללוחות דקים – פח.'},
+  {icon:'🔔',q:'פעמון – איזו תכונה מנצלים?',a:P5,c:0,fixed:1,e:'דינג דונג! הצליל המתכתי.'},
+  {q:'מה קורה למתכת כשמחממים אותה לטמפרטורת ההתכה שלה?',a:['היא הופכת ממוצק לנוזל','היא הופכת לגז מיד','היא נמשכת למגנט','היא מפסיקה להבריק'],c:0,e:'התכה = מעבר ממוצק לנוזל. טמפרטורת התכה = הטמפרטורה שבה זה קורה.'},
+  {q:'איזו תכונה <u>אינה</u> משותפת לכל המתכות?',a:['משיכה למגנט','ברק','מוליכות חשמל','מוליכות חום'],c:0,e:'רק חלק מהמתכות (כמו ברזל) נמשכות למגנט.'}
+];
+
+/* ============ station 5: Oria's bowls ============ */
+function bowls(done){
+  const kinds=shuffle(['metal','plastic','ceramic']),iron=Math.random()<.5;
+  const R={
+    tap:{metal:'🔔 דינג! צליל מתכתי',plastic:'טוק… צליל עמום',ceramic:'קלאק – לא מתכתי'},
+    elec:{metal:'💡 הנורה נדלקת!',plastic:'הנורה כבויה',ceramic:'הנורה כבויה'},
+    heat:{metal:'🥵 מתחממת מהר!',plastic:'כמעט לא מתחממת',ceramic:'מתחממת לאט'},
+    mag:{metal:iron?'🧲 נמשכת!':'לא נמשכת',plastic:'לא נמשכת',ceramic:'לא נמשכת'}
+  };
+  const T=[['tap','🥄','הקשה'],['elec','💡','מעגל חשמלי'],['heat','♨️','מים חמים'],['mag','🧲','מגנט']];
+  view.innerHTML=`<div class="card">${say('לאוריה שלוש קערות שנראות <b>אותו דבר</b>. רק אחת עשויה מתכת! השתמשו בבדיקות כדי לגלות איזו – ואז לחצו עליה.')}
+    <div class="bowls">${kinds.map((k,i)=>`<button class="bowl" data-i="${i}"><span>🥣</span><b>קערה ${'אבג'[i]}</b><small></small></button>`).join('')}</div>
+    <div class="tools four">${T.map(t=>`<button class="tool" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>
+    <div class="labout" id="lo">👆 בחרו בדיקה. אחרי שתי בדיקות לפחות – לחצו על הקערה שלדעתכם עשויה מתכת.</div></div>`;
+  const used=new Set();let over=false;
+  $$('.tool').forEach(b=>b.onclick=()=>{
+    if(over)return;const t=b.dataset.t;used.add(t);b.classList.add('did');
+    $$('.tool').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    $$('.bowl small').forEach((s,i)=>s.textContent=R[t][kinds[i]]);
+    ({tap:sfx.ding,elec:sfx.zap}[t]||sfx.pop)();
+    $('#lo').innerHTML=t==='mag'&&!iron?'🤔 אף קערה לא נמשכת למגנט… אבל רגע! <b>לא כל המתכות נמשכות למגנט</b>. צריך בדיקה אחרת.'
+      :t==='mag'?'🧲 אחת נמשכת! זה סימן שהיא עשויה ברזל. (אבל זכרו – לא כל מתכת נמשכת למגנט.)'
+      :{tap:'מתכת משמיעה צליל מתכתי כשמקישים עליה.',elec:'רק מתכת מוליכה חשמל וסוגרת את המעגל.',heat:'מתכת מוליכה חום טוב – ולכן מתחממת מהר.'}[t];
+  });
+  $$('.bowl').forEach(b=>b.onclick=()=>{
+    if(over)return;
+    if(used.size<2){$('#lo').innerHTML='🔍 חוקרים אמיתיים לא מנחשים! בצעו לפחות <b>שתי בדיקות</b> קודם.';return}
+    const good=kinds[+b.dataset.i]==='metal';
+    if(!good){miss();sfx.bad();b.classList.add('wrong');$('#lo').innerHTML='❌ לא הקערה הזאת. הסתכלו שוב על תוצאות הבדיקות ונסו שוב.';return}
+    over=true;sfx.win();b.classList.add('right');
+    $$('.bowl').forEach((x,i)=>$('small',x).textContent={metal:'מתכת! '+(iron?'(ברזל)':'(אלומיניום)'),plastic:'פלסטיק',ceramic:'חרס'}[kinds[i]]);
+    $('#lo').innerHTML=`🎉 מצאתם! כדי <b>לזהות את סוג המתכת</b> אוריה יכול להיעזר בטבלה: צבע, כובד, משיכה למגנט…
+      <button class="btn" id="go">המשך ⬅</button>`;
+    $('#go').onclick=done;
+  });
+}
+const bowlQs=[
+  {q:'אוריה קירב מגנט לקערה והיא <u>לא</u> נמשכה. מה אפשר להסיק?',a:['אי אפשר לדעת – יש מתכות שלא נמשכות למגנט','הקערה בטוח לא ממתכת','הקערה בטוח מזהב','המגנט מקולקל'],c:0,e:'נחושת, בדיל ואלומיניום הן מתכות – ולא נמשכות למגנט.'},
+  {q:'איזו בדיקה תעזור לאוריה להבדיל בין קערת מתכת לקערות האחרות?',a:['לבדוק אם הקערה מוליכה חשמל','לבדוק מה הגובה של הקערה','לבדוק אם הקערה עגולה','לבדוק אם אפשר לשים בה מרק'],c:0,e:'מוליכות חשמל היא תכונה משותפת למתכות. אפשר גם לבדוק צליל, מוליכות חום וברק.'},
+  {q:'אוריה מצא שהקערה ממתכת, קלה מאוד, בצבע כסוף ולא נמשכת למגנט. ממה היא כנראה עשויה?',a:['אלומיניום','ברזל','נחושת','זהב'],c:0,e:'קלה + כסופה + לא נמשכת למגנט = אלומיניום. כך משתמשים בטבלה כדי לזהות סוג מתכת.'}
+];
+
+/* ============ station 6: fair test ============ */
+function fairIntro(done){
+  view.innerHTML=`<div class="card"><h3>🔬 האם מתכות מוליכות חשמל באותה מידה?</h3>
+    <div class="talk">
+      <div>👧 <b>תמר:</b> זה ממש מוזר, הרי כל המתכות מוליכות חשמל. מה זה משנה מאיזו מתכת מייצרים חוטי חשמל?</div>
+      <div>👩 <b>הדר:</b> אולי נחושת מוליכה חשמל טוב יותר ממתכות אחרות?</div>
+    </div>
+    <p>❓ <b>שאלת החקר:</b> האם יש הבדל במידת הולכת החשמל של מתכות שונות?</p>
+    <p>💭 <b>ההשערה:</b> ייתכן שמתכות שונות מוליכות חשמל במידה שונה.</p>
+    <p>תמר הביאה <b>מד זרם</b> ושני חוטים: חוט נחושת וחוט ברזל.</p>
+    <button class="btn" id="go">למעבדה של תמר ⬅</button></div>`;
+  $('#go').onclick=done;
+}
+function fairSim(done){
+  const w={cu:{long:0,thick:0},fe:{long:1,thick:1}};let runs=0;
+  const box=(id,name)=>`<div class="wirebox"><h4><span>${name}</span><span class="amp" id="a-${id}">– –</span></h4>
+    <div class="wline"><div class="wire ${id}" id="w-${id}"></div></div>
+    <div class="tg" data-w="${id}" data-p="long"><button data-v="0">📏 קצר</button><button data-v="1">📏 ארוך</button></div>
+    <div class="tg" data-w="${id}" data-p="thick"><button data-v="0">〰️ דק</button><button data-v="1">➖ עבה</button></div></div>`;
+  view.innerHTML=`<div class="card">${say('הדר אומרת שההשוואה של תמר <b>"לא הוגנת"</b>. הסתכלו על החוטים, תקנו את הניסוי – ואז הפעילו!')}
+    ${box('cu','🟠 חוט נחושת')}${box('fe','⚪ חוט ברזל')}
+    <button class="btn" id="runb">⚡ הפעילו את הניסוי</button>
+    <div class="labout" id="lo">מד הזרם יראה כמה חשמל עובר בכל חוט.</div></div>`;
+  const draw=()=>{
+    for(const id in w){const e=$('#w-'+id);e.style.width=w[id].long?'100%':'55%';e.style.height=w[id].thick?'14px':'5px';
+      $$(`.tg[data-w="${id}"]`).forEach(g=>$$('button',g).forEach(b=>b.classList.toggle('on',+b.dataset.v===w[id][g.dataset.p])));}
+    $('#a-cu').textContent=$('#a-fe').textContent='– –';
+  };
+  $$('.tg button').forEach(b=>b.onclick=()=>{const g=b.parentNode;w[g.dataset.w][g.dataset.p]=+b.dataset.v;sfx.pop();draw()});
+  draw();
+  $('#runb').onclick=()=>{
+    const amp=(id,base)=>base*(w[id].long?.5:1)*(w[id].thick?2:1);
+    $('#a-cu').textContent=amp('cu',6)+' 🔆';$('#a-fe').textContent=amp('fe',1)+' 🔅';sfx.zap();runs++;
+    const dl=w.cu.long!==w.fe.long,dt=w.cu.thick!==w.fe.thick;
+    if(dl||dt){
+      if(runs>1)miss();
+      $('#lo').innerHTML=`⚠️ <b>ניסוי לא הוגן!</b> החוטים שונים גם ב${[dl&&'<b>אורך</b>',dt&&'<b>עובי</b>'].filter(Boolean).join(' וגם ב')}. אז אי אפשר לדעת מה גרם להבדל – סוג המתכת או משהו אחר. תקנו ונסו שוב!`;
+    }else{
+      sfx.win();
+      $('#lo').innerHTML=`🎉 <b>ניסוי הוגן!</b> שינינו רק דבר אחד – <b>סוג המתכת</b>. האורך והעובי זהים.<br>מסקנה: בחוט הנחושת עובר יותר זרם – <b>נחושת מוליכה חשמל טוב יותר מברזל</b>. בגלל זה כבלי חשמל עשויים נחושת!
+        <button class="btn" id="go">המשך ⬅</button>`;
+      $('#go').onclick=done;
+    }
+  };
+}
+const fairQs=[
+  {q:'מה הייתה הטעות של תמר?',a:['החוטים היו שונים גם באורך ובעובי – ולא רק בסוג המתכת','היא השתמשה במד זרם','היא בדקה רק שתי מתכות','היא לא ניסחה השערה'],c:0,e:'בניסוי הוגן משנים רק גורם אחד. אצל תמר השתנו שלושה: מתכת, אורך ועובי.'},
+  {q:'בניסוי הוגן (מתוכנן כהלכה) – מה משנים בין חוט לחוט?',a:['רק את סוג המתכת','את סוג המתכת ואת האורך','את הכול','שום דבר'],c:0,e:'משנים רק את מה שרוצים לבדוק. כל השאר נשאר קבוע – זה נקרא לבודד משתנים.'},
+  {q:'מה צריך להישאר <u>זהה</u> בשני החוטים?',a:['האורך והעובי','סוג המתכת','הצבע של החוט','שום דבר'],c:0,e:'אותו אורך, אותו עובי, אותו מד זרם – ורק המתכת שונה.'},
+  {q:'מהי שאלת החקר של הדר ותמר?',a:['האם יש הבדל במידת הולכת החשמל של מתכות שונות?','האם מתכות נמשכות למגנט?','כמה שוקל חוט נחושת?','האם פלסטיק מוליך חשמל?'],c:0,e:'זו השאלה שהניסוי אמור לענות עליה.'},
+  {q:'מהי ההשערה שלהן?',a:['ייתכן שמתכות שונות מוליכות חשמל במידה שונה','כל המתכות נמשכות למגנט','ברזל הוא המתכת הקלה ביותר','מתכות לא מוליכות חשמל'],c:0,e:'השערה = תשובה משוערת לשאלת החקר, שמבוססת על ידע קודם.'}
+];
+
+/* ============ station 7: boss ============ */
+const bossQs=[
+  ...goldQs.slice(0,4),useQs[1],useQs[2],labQs[0],labQs[1],labQs[4],propQs[0],propQs[4],propQs[6],propQs[7],bowlQs[0],fairQs[0],fairQs[1],
+  {q:'מה משותף לברזל, נחושת, בדיל ואלומיניום?',a:['כולם מבריקים, מוליכים חשמל וחום וניתנים לריקוע','כולם נמשכים למגנט','לכולם אותו צבע','כולם שוקלים אותו דבר'],c:0,e:'אלה התכונות המשותפות. צבע, כובד ומשיכה למגנט – שונים ממתכת למתכת.'},
+  {q:'מהי עפרת מתכת?',a:['סלע שממנו מפיקים מתכת','מתכת נוזלית','כלי לריקוע מתכת','סוג של מגנט'],c:0,e:'המתכות "מסתתרות" בסלעים. בשנת 2007 נחצבו יותר מ-2030 מיליון טונות עפרת ברזל!'},
+  {q:'נכון או לא נכון: "מתכות הן שבירות ומתפוררות כשמקישים עליהן"',a:['לא נכון','נכון'],c:0,fixed:1,two:1,e:'ההפך! רוב המתכות ניתנות לריקוע – אינן שבירות ואינן מתפוררות.'},
+  {q:'נכון או לא נכון: "רוב המתכות מוצקות"',a:['נכון','לא נכון'],c:0,fixed:1,two:1,e:'נכון – רוב המתכות מוצקות.'},
+  {q:'איזו מתכת בצבע חום-אדמדם?',a:['נחושת','ברזל','בדיל','אלומיניום'],c:0,e:'הנחושת חומה-אדמדמה. שלוש האחרות בגוונים של אפור וכסוף.'}
+];
+
+/* ============ stations ============ */
+const ST=[
+ {id:'gold',icon:'⛏️',name:'הבהלה לזהב',sub:'מה קרה בקליפורניה ב-1848?',steps:[goldPan,quiz(goldQs)]},
+ {id:'uses',icon:'🌍',name:'מתכות סביבנו',sub:'מאיזו מתכת עשוי כל דבר?',steps:[wow,quiz(useQs,{title:'התאמה'})]},
+ {id:'lab',icon:'🔬',name:'המעבדה',sub:'10 בדיקות, 4 מתכות',steps:[lab,quiz(labQs)]},
+ {id:'props',icon:'🃏',name:'תכונות ושימושים',sub:'מנצלים תכונות משותפות',steps:[flips,quiz(propQs)]},
+ {id:'bowls',icon:'🥣',name:'הקערות של אוריה',sub:'משחק בלשים: איפה המתכת?',steps:[bowls,quiz(bowlQs)]},
+ {id:'fair',icon:'⚡',name:'ניסוי הוגן',sub:'תמר, הדר ומד הזרם',steps:[fairIntro,fairSim,quiz(fairQs)]},
+ {id:'boss',icon:'👑',name:'מבחן הבוס',sub:'12 שאלות מכל החומר',boss:1,steps:[quiz(bossQs,{pick:12,title:'שאלת בוס'})]}
+];
+
+$('#back').onclick=home;
+$('#muteBtn').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇 צלילים כבויים':'🔊 צלילים פועלים'};
+$('#resetBtn').onclick=()=>{S={};save();home()};
+home();
+const hh=location.hash.slice(1).split('.');if(hh[0])run(+hh[0]-1,+hh[1]||0);
+</script>
+</body>
+</html>
